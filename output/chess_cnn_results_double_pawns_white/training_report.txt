@@ -1,0 +1,56 @@
+================================================================================
+CHESS CNN CLASSIFIER - double_pawns_white
+Feature type: White Doubled Pawn Count Classification
+================================================================================
+
+Selection:
+  SELECTED_FEATURE_ID: 0
+  FEATURE_SIDE: white
+  Dataset file: /content/double_pawns_white_balanced.npz
+
+Class labels:
+  0: White has no doubled pawn files
+  1: White has one doubled pawn file
+  2: White has two or more doubled pawn files
+
+Training configuration:
+  Epochs max: 30
+  Epochs run: 13
+  Batch size: 36
+  Learning rate: 0.0003
+  Data augmentation: True
+  Augmentation applied to: training set only
+  Class weights: {0: 1.0, 1: 1.0, 2: 1.5}
+  Training samples: 96000
+  Validation samples: 20800
+  Training label distribution: {np.int32(0): np.int64(32000), np.int32(1): np.int64(32000), np.int32(2): np.int64(32000)}
+  Validation label distribution: {np.int32(0): np.int64(8000), np.int32(1): np.int64(8000), np.int32(2): np.int64(4800)}
+
+Training results:
+  Final train accuracy: 0.9991
+  Final val accuracy: 0.9996
+  Best val accuracy: 0.9999
+  Final train loss: 0.0037
+  Final val loss: 0.0019
+
+Classification report:
+                                          precision    recall  f1-score   support
+
+         White has no doubled pawn files       1.00      1.00      1.00      8000
+         White has one doubled pawn file       1.00      1.00      1.00      8000
+White has two or more doubled pawn files       1.00      1.00      1.00      4800
+
+                                accuracy                           1.00     20800
+                               macro avg       1.00      1.00      1.00     20800
+                            weighted avg       1.00      1.00      1.00     20800
+
+Confusion matrix:
+[[8000    0    0]
+ [   0 7999    1]
+ [   0    1 4799]]
+
+Saved models:
+  Full: /content/double_pawns_white_classifier_model.keras (52.98 MB)
+  Inference: /content/double_pawns_white_classifier_model_inference.keras (52.98 MB)
+  Weights: /content/double_pawns_white_classifier_model.weights.h5 (52.97 MB)
+  TFLite: /content/double_pawns_white_classifier_model.tflite (4.43 MB)

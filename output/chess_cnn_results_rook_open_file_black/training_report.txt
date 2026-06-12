@@ -1,0 +1,56 @@
+================================================================================
+CHESS CNN CLASSIFIER - rook_open_file_black
+Feature type: Black Rooks on Open Files Classification
+================================================================================
+
+Selection:
+  SELECTED_FEATURE_ID: 3
+  FEATURE_SIDE: black
+  Dataset file: /content/rook_open_file_black_balanced.npz
+
+Class labels:
+  0: Black has no rooks on open files
+  1: Black has one rook on an open file
+  2: Black has two rooks on open files
+
+Training configuration:
+  Epochs max: 30
+  Epochs run: 19
+  Batch size: 36
+  Learning rate: 0.0003
+  Data augmentation: True
+  Augmentation applied to: training set only
+  Class weights: {0: 1.0, 1: 1.0, 2: 1.0}
+  Training samples: 192000
+  Validation samples: 41600
+  Training label distribution: {np.int32(0): np.int64(64000), np.int32(1): np.int64(64000), np.int32(2): np.int64(64000)}
+  Validation label distribution: {np.int32(0): np.int64(16000), np.int32(1): np.int64(16000), np.int32(2): np.int64(9600)}
+
+Training results:
+  Final train accuracy: 0.9996
+  Final val accuracy: 0.9998
+  Best val accuracy: 0.9998
+  Final train loss: 0.0018
+  Final val loss: 0.0009
+
+Classification report:
+                                    precision    recall  f1-score   support
+
+  Black has no rooks on open files       1.00      1.00      1.00     16000
+Black has one rook on an open file       1.00      1.00      1.00     16000
+ Black has two rooks on open files       1.00      1.00      1.00      9600
+
+                          accuracy                           1.00     41600
+                         macro avg       1.00      1.00      1.00     41600
+                      weighted avg       1.00      1.00      1.00     41600
+
+Confusion matrix:
+[[15998     2     0]
+ [    1 15990     9]
+ [    0     0  9600]]
+
+Saved models:
+  Full: /content/rook_open_file_black_classifier_model.keras (52.98 MB)
+  Inference: /content/rook_open_file_black_classifier_model_inference.keras (52.98 MB)
+  Weights: /content/rook_open_file_black_classifier_model.weights.h5 (52.97 MB)
+  TFLite: /content/rook_open_file_black_classifier_model.tflite (4.43 MB)

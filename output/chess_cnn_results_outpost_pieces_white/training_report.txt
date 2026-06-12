@@ -1,0 +1,56 @@
+================================================================================
+CHESS CNN CLASSIFIER - outpost_pieces_white
+Feature type: White Outpost Piece Count Classification
+================================================================================
+
+Selection:
+  SELECTED_FEATURE_ID: 4
+  FEATURE_SIDE: white
+  Dataset file: /content/outpost_pieces_white_balanced.npz
+
+Class labels:
+  0: White has no outpost pieces
+  1: White has one outpost piece
+  2: White has two or more outpost pieces
+
+Training configuration:
+  Epochs max: 30
+  Epochs run: 16
+  Batch size: 36
+  Learning rate: 5e-05
+  Data augmentation: True
+  Augmentation applied to: training set only
+  Class weights: {0: 1.0, 1: 1.8, 2: 4.0}
+  Training samples: 192000
+  Validation samples: 41600
+  Training label distribution: {np.int32(0): np.int64(64000), np.int32(1): np.int64(64000), np.int32(2): np.int64(64000)}
+  Validation label distribution: {np.int32(0): np.int64(16000), np.int32(1): np.int64(16000), np.int32(2): np.int64(9600)}
+
+Training results:
+  Final train accuracy: 0.9958
+  Final val accuracy: 0.9899
+  Best val accuracy: 0.9923
+  Final train loss: 0.0156
+  Final val loss: 0.0368
+
+Classification report:
+                                      precision    recall  f1-score   support
+
+         White has no outpost pieces       1.00      0.98      0.99     16000
+         White has one outpost piece       0.98      1.00      0.99     16000
+White has two or more outpost pieces       1.00      1.00      1.00      9600
+
+                            accuracy                           0.99     41600
+                           macro avg       0.99      0.99      0.99     41600
+                        weighted avg       0.99      0.99      0.99     41600
+
+Confusion matrix:
+[[15643   356     1]
+ [   36 15964     0]
+ [    0     1  9599]]
+
+Saved models:
+  Full: /content/outpost_pieces_white_classifier_model.keras (52.98 MB)
+  Inference: /content/outpost_pieces_white_classifier_model_inference.keras (52.98 MB)
+  Weights: /content/outpost_pieces_white_classifier_model.weights.h5 (52.97 MB)
+  TFLite: /content/outpost_pieces_white_classifier_model.tflite (4.43 MB)

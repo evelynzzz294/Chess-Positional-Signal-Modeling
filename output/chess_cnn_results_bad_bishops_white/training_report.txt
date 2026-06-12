@@ -1,0 +1,56 @@
+================================================================================
+CHESS CNN CLASSIFIER - bad_bishops_white
+Feature type: White Bad Bishop Count Classification
+================================================================================
+
+Selection:
+  SELECTED_FEATURE_ID: 2
+  FEATURE_SIDE: white
+  Dataset file: /content/bad_bishops_white_balanced.npz
+
+Class labels:
+  0: White has no bad bishops
+  1: White has one bad bishop
+  2: White has two bad bishops
+
+Training configuration:
+  Epochs max: 30
+  Epochs run: 23
+  Batch size: 36
+  Learning rate: 0.0003
+  Data augmentation: True
+  Augmentation applied to: training set only
+  Class weights: {0: 1.0, 1: 1.5, 2: 4.0}
+  Training samples: 230676
+  Validation samples: 49980
+  Training label distribution: {np.int32(0): np.int64(76892), np.int32(1): np.int64(76892), np.int32(2): np.int64(76892)}
+  Validation label distribution: {np.int32(0): np.int64(19223), np.int32(1): np.int64(19223), np.int32(2): np.int64(11534)}
+
+Training results:
+  Final train accuracy: 0.9854
+  Final val accuracy: 0.9419
+  Best val accuracy: 0.9432
+  Final train loss: 0.0620
+  Final val loss: 0.2613
+
+Classification report:
+                           precision    recall  f1-score   support
+
+ White has no bad bishops       0.93      0.95      0.94     19223
+ White has one bad bishop       0.93      0.90      0.92     19223
+White has two bad bishops       0.95      0.97      0.96     11534
+
+                 accuracy                           0.94     49980
+                macro avg       0.94      0.94      0.94     49980
+             weighted avg       0.94      0.94      0.94     49980
+
+Confusion matrix:
+[[18266   943    14]
+ [ 1421 17278   524]
+ [    2   305 11227]]
+
+Saved models:
+  Full: /content/bad_bishops_white_classifier_model.keras (52.98 MB)
+  Inference: /content/bad_bishops_white_classifier_model_inference.keras (52.98 MB)
+  Weights: /content/bad_bishops_white_classifier_model.weights.h5 (52.97 MB)
+  TFLite: /content/bad_bishops_white_classifier_model.tflite (4.43 MB)

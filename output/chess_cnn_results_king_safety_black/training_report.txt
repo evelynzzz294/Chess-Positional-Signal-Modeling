@@ -1,0 +1,56 @@
+================================================================================
+CHESS CNN CLASSIFIER - king_safety_black
+Feature type: Black King Safety Classification
+================================================================================
+
+Selection:
+  SELECTED_FEATURE_ID: 5
+  FEATURE_SIDE: black
+  Dataset file: /content/king_safety_black_balanced.npz
+
+Class labels:
+  0: Black king is relatively safe
+  1: Black king safety is moderate or unclear
+  2: Black king is unsafe
+
+Training configuration:
+  Epochs max: 30
+  Epochs run: 20
+  Batch size: 36
+  Learning rate: 0.0003
+  Data augmentation: True
+  Augmentation applied to: training set only
+  Class weights: {0: 1.0, 1: 1.2, 2: 2.0}
+  Training samples: 168365
+  Validation samples: 36479
+  Training label distribution: {np.int32(0): np.int64(56121), np.int32(1): np.int64(56122), np.int32(2): np.int64(56122)}
+  Validation label distribution: {np.int32(0): np.int64(14031), np.int32(1): np.int64(14030), np.int32(2): np.int64(8418)}
+
+Training results:
+  Final train accuracy: 0.9991
+  Final val accuracy: 0.9992
+  Best val accuracy: 0.9992
+  Final train loss: 0.0042
+  Final val loss: 0.0053
+
+Classification report:
+                                          precision    recall  f1-score   support
+
+           Black king is relatively safe       1.00      1.00      1.00     14031
+Black king safety is moderate or unclear       1.00      1.00      1.00     14030
+                    Black king is unsafe       1.00      1.00      1.00      8418
+
+                                accuracy                           1.00     36479
+                               macro avg       1.00      1.00      1.00     36479
+                            weighted avg       1.00      1.00      1.00     36479
+
+Confusion matrix:
+[[14028     3     0]
+ [    7 14016     7]
+ [    0    16  8402]]
+
+Saved models:
+  Full: /content/king_safety_black_classifier_model.keras (52.98 MB)
+  Inference: /content/king_safety_black_classifier_model_inference.keras (52.98 MB)
+  Weights: /content/king_safety_black_classifier_model.weights.h5 (52.97 MB)
+  TFLite: /content/king_safety_black_classifier_model.tflite (4.43 MB)

@@ -1,0 +1,57 @@
+================================================================================
+CHESS CNN CLASSIFIER - pawn_islands_white
+Feature type: White Pawn Island Count Classification
+================================================================================
+
+Selection:
+  SELECTED_FEATURE_ID: 1
+  FEATURE_SIDE: white
+  Dataset file: /content/pawn_islands_white_balanced.npz
+
+Class labels:
+  0: White has one pawn island
+  1: White has two pawn islands
+  2: White has three pawn islands
+  3: White has four or more pawn islands
+
+Training configuration:
+  Epochs max: 30
+  Epochs run: 21
+  Batch size: 36
+  Learning rate: 0.0003
+  Data augmentation: True
+  Augmentation applied to: training set only
+  Class weights: {0: 1.0, 1: 1.0, 2: 1.0}
+  Training samples: 74853
+  Validation samples: 13992
+  Training label distribution: {np.int32(0): np.int64(24951), np.int32(1): np.int64(24951), np.int32(2): np.int64(24951)}
+  Validation label distribution: {np.int32(0): np.int64(3743), np.int32(1): np.int64(6238), np.int32(2): np.int64(4011)}
+
+Training results:
+  Final train accuracy: 0.9994
+  Final val accuracy: 0.9998
+  Best val accuracy: 0.9999
+  Final train loss: 0.0022
+  Final val loss: 0.0005
+
+Classification report:
+                              precision    recall  f1-score   support
+
+   White has one pawn island       1.00      1.00      1.00      3743
+  White has two pawn islands       1.00      1.00      1.00      6238
+White has three pawn islands       1.00      1.00      1.00      4011
+
+                    accuracy                           1.00     13992
+                   macro avg       1.00      1.00      1.00     13992
+                weighted avg       1.00      1.00      1.00     13992
+
+Confusion matrix:
+[[3743    0    0]
+ [   1 6235    2]
+ [   0    0 4011]]
+
+Saved models:
+  Full: /content/pawn_islands_white_classifier_model.keras (52.98 MB)
+  Inference: /content/pawn_islands_white_classifier_model_inference.keras (52.98 MB)
+  Weights: /content/pawn_islands_white_classifier_model.weights.h5 (52.97 MB)
+  TFLite: /content/pawn_islands_white_classifier_model.tflite (4.43 MB)

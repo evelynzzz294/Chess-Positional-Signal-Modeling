@@ -1,0 +1,56 @@
+================================================================================
+CHESS CNN CLASSIFIER - outpost_pieces_black
+Feature type: Black Outpost Piece Count Classification
+================================================================================
+
+Selection:
+  SELECTED_FEATURE_ID: 4
+  FEATURE_SIDE: black
+  Dataset file: /content/outpost_pieces_black_balanced.npz
+
+Class labels:
+  0: Black has no outpost pieces
+  1: Black has one outpost piece
+  2: Black has two or more outpost pieces
+
+Training configuration:
+  Epochs max: 30
+  Epochs run: 14
+  Batch size: 36
+  Learning rate: 0.0001
+  Data augmentation: False
+  Augmentation applied to: training set only
+  Class weights: {0: 1.0, 1: 1.2, 2: 1.5}
+  Training samples: 166400
+  Validation samples: 41600
+  Training label distribution: {np.int32(0): np.int64(64000), np.int32(1): np.int64(64000), np.int32(2): np.int64(38400)}
+  Validation label distribution: {np.int32(0): np.int64(16000), np.int32(1): np.int64(16000), np.int32(2): np.int64(9600)}
+
+Training results:
+  Final train accuracy: 0.9939
+  Final val accuracy: 0.9868
+  Best val accuracy: 0.9874
+  Final train loss: 0.0186
+  Final val loss: 0.0491
+
+Classification report:
+                                      precision    recall  f1-score   support
+
+         Black has no outpost pieces       0.99      0.98      0.98     16000
+         Black has one outpost piece       0.98      0.99      0.98     16000
+Black has two or more outpost pieces       1.00      1.00      1.00      9600
+
+                            accuracy                           0.99     41600
+                           macro avg       0.99      0.99      0.99     41600
+                        weighted avg       0.99      0.99      0.99     41600
+
+Confusion matrix:
+[[15628   372     0]
+ [  226 15772     2]
+ [    0     2  9598]]
+
+Saved models:
+  Full: /content/outpost_pieces_black_classifier_model.keras (52.98 MB)
+  Inference: /content/outpost_pieces_black_classifier_model_inference.keras (52.98 MB)
+  Weights: /content/outpost_pieces_black_classifier_model.weights.h5 (52.97 MB)
+  TFLite: /content/outpost_pieces_black_classifier_model.tflite (4.43 MB)

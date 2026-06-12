@@ -1,0 +1,56 @@
+================================================================================
+CHESS CNN CLASSIFIER - double_pawns_black
+Feature type: Black Doubled Pawn Count Classification
+================================================================================
+
+Selection:
+  SELECTED_FEATURE_ID: 0
+  FEATURE_SIDE: black
+  Dataset file: /content/double_pawns_black_balanced.npz
+
+Class labels:
+  0: Black has no doubled pawn files
+  1: Black has one doubled pawn file
+  2: Black has two or more doubled pawn files
+
+Training configuration:
+  Epochs max: 30
+  Epochs run: 16
+  Batch size: 36
+  Learning rate: 0.0003
+  Data augmentation: True
+  Augmentation applied to: training set only
+  Class weights: {0: 1.0, 1: 1.0, 2: 1.5}
+  Training samples: 96000
+  Validation samples: 20800
+  Training label distribution: {np.int32(0): np.int64(32000), np.int32(1): np.int64(32000), np.int32(2): np.int64(32000)}
+  Validation label distribution: {np.int32(0): np.int64(8000), np.int32(1): np.int64(8000), np.int32(2): np.int64(4800)}
+
+Training results:
+  Final train accuracy: 0.9993
+  Final val accuracy: 0.9999
+  Best val accuracy: 0.9999
+  Final train loss: 0.0029
+  Final val loss: 0.0007
+
+Classification report:
+                                          precision    recall  f1-score   support
+
+         Black has no doubled pawn files       1.00      1.00      1.00      8000
+         Black has one doubled pawn file       1.00      1.00      1.00      8000
+Black has two or more doubled pawn files       1.00      1.00      1.00      4800
+
+                                accuracy                           1.00     20800
+                               macro avg       1.00      1.00      1.00     20800
+                            weighted avg       1.00      1.00      1.00     20800
+
+Confusion matrix:
+[[8000    0    0]
+ [   0 7996    4]
+ [   0    0 4800]]
+
+Saved models:
+  Full: /content/double_pawns_black_classifier_model.keras (52.98 MB)
+  Inference: /content/double_pawns_black_classifier_model_inference.keras (52.98 MB)
+  Weights: /content/double_pawns_black_classifier_model.weights.h5 (52.97 MB)
+  TFLite: /content/double_pawns_black_classifier_model.tflite (4.43 MB)

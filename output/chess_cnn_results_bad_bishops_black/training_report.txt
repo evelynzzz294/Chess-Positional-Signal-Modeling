@@ -1,0 +1,56 @@
+================================================================================
+CHESS CNN CLASSIFIER - bad_bishops_black
+Feature type: Black Bad Bishop Count Classification
+================================================================================
+
+Selection:
+  SELECTED_FEATURE_ID: 2
+  FEATURE_SIDE: black
+  Dataset file: /content/bad_bishops_black_balanced.npz
+
+Class labels:
+  0: Black has no bad bishops
+  1: Black has one bad bishop
+  2: Black has two bad bishops
+
+Training configuration:
+  Epochs max: 30
+  Epochs run: 19
+  Batch size: 36
+  Learning rate: 0.0003
+  Data augmentation: True
+  Augmentation applied to: training set only
+  Class weights: {0: 1.0, 1: 1.5, 2: 4.0}
+  Training samples: 222698
+  Validation samples: 48252
+  Training label distribution: {np.int32(0): np.int64(74232), np.int32(1): np.int64(74233), np.int32(2): np.int64(74233)}
+  Validation label distribution: {np.int32(0): np.int64(18559), np.int32(1): np.int64(18558), np.int32(2): np.int64(11135)}
+
+Training results:
+  Final train accuracy: 0.9795
+  Final val accuracy: 0.9406
+  Best val accuracy: 0.9406
+  Final train loss: 0.0831
+  Final val loss: 0.2528
+
+Classification report:
+                           precision    recall  f1-score   support
+
+ Black has no bad bishops       0.95      0.92      0.94     18559
+ Black has one bad bishop       0.91      0.92      0.91     18558
+Black has two bad bishops       0.95      0.98      0.96     11135
+
+                 accuracy                           0.93     48252
+                macro avg       0.94      0.94      0.94     48252
+             weighted avg       0.93      0.93      0.93     48252
+
+Confusion matrix:
+[[17042  1502    15]
+ [  847 17096   615]
+ [    2   220 10913]]
+
+Saved models:
+  Full: /content/bad_bishops_black_classifier_model.keras (52.98 MB)
+  Inference: /content/bad_bishops_black_classifier_model_inference.keras (52.98 MB)
+  Weights: /content/bad_bishops_black_classifier_model.weights.h5 (52.97 MB)
+  TFLite: /content/bad_bishops_black_classifier_model.tflite (4.43 MB)
