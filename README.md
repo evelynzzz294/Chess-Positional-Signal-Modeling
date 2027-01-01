@@ -60,13 +60,14 @@ table in train_chess_feature_cnn.py.
 
 Per-phase pairwise logistic regression on hardcoded positional features:
 
-| Phase       | Andersson | Anand  | Capablanca | Rubinstein |
-|-------------|----------:|-------:|-----------:|-----------:|
-| Opening     | **72.3%** | 64.5%  | 66.7%      | 64.6%      |
-| Middlegame  | 63.9%     | 61.0%  | 59.5%      | 61.5%      |
-| Endgame     | 59.6%     | 60.9%  | 61.2%      | **63.1%**  |
-| Combined    | **65.0%** | 61.7%  | 62.9%      | **65.1%**  |
+| Phase       | Andersson       | Anand           | Capablanca      | Rubinstein      |
+|-------------|----------------:|----------------:|----------------:|----------------:|
+| Opening     | 70.3% ± 4.5     | 65.1% ± 1.1     | 64.0% ± 3.9     | 66.2% ± 3.1     |
+| Middlegame  | 59.3% ± 4.0     | 61.0% ± 1.4     | 62.1% ± 3.3     | 64.0% ± 1.4     |
+| Endgame     | 57.9% ± 3.7     | 62.1% ± 3.0     | 59.6% ± 2.2     | 60.4% ± 3.4     |
+| Combined    | **63.8% ± 1.2** | **62.5% ± 0.9** | **61.2% ± 3.0** | **64.5% ± 2.4** |
 
+Evaluated under grouped 5-fold CV by game ID. Mean combined: 63.0% (vs 50% baseline).
 Random baseline = 50% (by construction after symmetric expansion of move pairs).
 CP-only baseline on the CP-balanced dataset = 49.53%, confirming the
 positional signal is independent of raw centipawn evaluation.
